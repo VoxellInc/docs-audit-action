@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run local composite action
+        id: audit
+        uses: ./
+        with:
+          docs-path: "."
+          max-files: "12"
+          fail-on-contradictions: "true"
+
+      - name: Verify action outputs
+        shell: bash
+        env:
+          OUT_GRADE: ${{ steps.audit.outputs.grade }}
+          OUT_SCORE: ${{ steps.audit.outputs.overall-score }}
+          OUT_CONFLICTS: ${{ steps.audit.outputs.contradiction-count }}
+          OUT_BADGE: ${{ steps.audit.outputs.badge-markdown }}
+          OUT_REPORT: ${{ steps.audit.outputs.report-url }}
+        run: |
+          set -euo pipefail
+          test -n "$OUT_GRADE"
+          test "$OUT_SCORE" -ge 1
+          test "$OUT_CONFLICTS" -eq 0
+          echo "$OUT_BADGE" | grep -q "https://api.voxell.ai/badge/"
+          echo "$OUT_REPORT" | grep -q "https://voxell.ai/audit/"
+          echo "Verified outputs: grade=$OUT_GRADE score=$OUT_SCORE conflicts=$OUT_CONFLICTS"

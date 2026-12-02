@@ -1,0 +1,10 @@
+# Voxell AI Docs Contradiction & GEO Audit Action
+
+> Composite GitHub Action that scans Markdown (.md, .mdx) repositories in CI for cross-page factual contradictions, coding-agent token bloat, and llms.txt readiness via https://api.voxell.ai/api/v1/agent/xray.
+
+## Core Documentation
+
+- [README.md](README.md): 10-line GitHub Actions workflow quickstart, inputs, outputs, and MCP configuration.
+- [docs/architecture.md](docs/architecture.md): Keyless X-Ray contradiction engine, Aggarwal GEO scoring, and badge priming pipeline.
+- [docs/configuration.md](docs/configuration.md): CI thresholds, monorepo path targeting, and step summary output reference.
+- [Live Leaderboard](https://voxell.ai/audit/): Public AI Docs Truth Leaderboard and instant domain scanner.

@@ -1,0 +1,55 @@
+name: "Voxell AI Docs Contradiction & GEO Audit"
+description: "Scan Markdown/OpenAPI docs in CI for cross-page contradictions, coding-agent token bloat, and llms.txt readiness."
+author: "Voxell Inc."
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  docs-path:
+    description: "Relative path to scan for Markdown (.md, .mdx) documentation files."
+    required: false
+    default: "."
+  max-files:
+    description: "Maximum number of Markdown files (up to 16 KB each) to include in the audit."
+    required: false
+    default: "12"
+  target-domain:
+    description: "Optional public domain or GitHub owner/repo (e.g. docs.example.com) for live report card and SVG badge generation."
+    required: false
+    default: ""
+  fail-on-contradictions:
+    description: "Exit non-zero when cross-page factual or numeric contradictions are detected (true or false)."
+    required: false
+    default: "false"
+
+outputs:
+  grade:
+    description: "Overall letter grade (A+, A, B, C, D, or F)."
+    value: ${{ steps.audit.outputs.grade }}
+  overall-score:
+    description: "Composite RAG and GEO readiness score (0 to 100)."
+    value: ${{ steps.audit.outputs.overall-score }}
+  contradiction-count:
+    description: "Number of cross-page factual or numeric contradictions detected."
+    value: ${{ steps.audit.outputs.contradiction-count }}
+  badge-markdown:
+    description: "Ready-to-paste Markdown snippet for the live AI Docs Truth SVG badge."
+    value: ${{ steps.audit.outputs.badge-markdown }}
+  report-url:
+    description: "Live Voxell AI Docs Truth report card URL."
+    value: ${{ steps.audit.outputs.report-url }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: audit
+      name: Run Voxell AI Docs Contradiction and GEO Audit
+      shell: bash
+      env:
+        INPUT_DOCS_PATH: ${{ inputs.docs-path }}
+        INPUT_MAX_FILES: ${{ inputs.max-files }}
+        INPUT_TARGET_DOMAIN: ${{ inputs.target-domain }}
+        INPUT_FAIL_ON_CONTRADICTIONS: ${{ inputs.fail-on-contradictions }}
+      run: python3 "${{ github.action_path }}/scripts/run_audit.py"
