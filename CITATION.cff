@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Voxell AI Docs Contradiction & GEO Audit Action (VoxellInc/docs-audit-action)"
+message: "If you use docs-audit-action in CI workflows or documentation evaluations, please cite it using this metadata."
+type: software
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+url: "https://voxell.ai/audit/"
+repository-code: "https://github.com/VoxellInc/docs-audit-action"
+authors:
+  - family-names: "Corners"
+    given-names: "Jonathan"
+    affiliation: "Voxell, Inc."
+  - name: "Voxell, Inc."
+    website: "https://voxell.ai"
+keywords:
+  - "GitHub Actions"
+  - "Contradiction Detection"
+  - "Generative Engine Optimization"
+  - "llms.txt"
+  - "Model Context Protocol"
+  - "Voxell Forge"
