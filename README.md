@@ -78,7 +78,8 @@ curl -sS -X POST https://api.voxell.ai/api/v1/agent/xray \
 - **AI Documentation Truth Leaderboard:** [https://voxell.ai/audit/](https://voxell.ai/audit/)
 - **Voxell Forge Recipes & Atlas Public Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **Contradiction & RAG Optimization Guides:** [https://voxell.ai/optimize/embedding-negation-polarity-version-conflict/](https://voxell.ai/optimize/embedding-negation-polarity-version-conflict/) | [https://voxell.ai/compare/mcp-token-firewall/](https://voxell.ai/compare/mcp-token-firewall/) | [https://voxell.ai/errors/](https://voxell.ai/errors/) | [https://voxell.ai/engineering/ingot_poured/](https://voxell.ai/engineering/ingot_poured/)
-- **Companion Vulnerability & VEX CI Gate:** [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), and [agents.vciy.com](https://agents.vciy.com/manifest.json) ([`VoxellInc/vciy-action`](https://github.com/VoxellInc/vciy-action)).
+- **Open Engineering & Benchmarks Hub:** [https://voxellinc.github.io](https://voxellinc.github.io) | [arXiv Retrieval Benchmark](https://voxell.ai/retrieval/arxiv-papers/)
+- **Companion Vulnerability & VEX CI Gate:** [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Audit Gate](https://vciy.com/vex), [Vesper Sovereign AI](https://vciy.com/vesper), and [Vulnerability Decision Records](https://vciy.com/vdr) ([`VoxellInc/vciy-action`](https://github.com/VoxellInc/vciy-action)).
 
 ## Citation & License
 
