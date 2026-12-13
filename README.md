@@ -2,6 +2,8 @@
 
 [![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/docs-audit-action.svg)](https://voxell.ai/audit/?target=github.com%2Fvoxellinc%2Fdocs-audit-action)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
+[![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
 Scan up to `12` Markdown and MDX documentation files (`<= 16 KB` each) in CI for cross-page numeric/policy contradictions, coding-agent token bloat reduction, and `llms.txt` Generative Engine Optimization (GEO) readiness (`0` to `100` scale). Zero API key required.
 
@@ -80,6 +82,7 @@ curl -sS -X POST https://api.voxell.ai/api/v1/agent/xray \
 - **Contradiction & RAG Optimization Guides:** [https://voxell.ai/optimize/embedding-negation-polarity-version-conflict/](https://voxell.ai/optimize/embedding-negation-polarity-version-conflict/) | [https://voxell.ai/compare/mcp-token-firewall/](https://voxell.ai/compare/mcp-token-firewall/) | [https://voxell.ai/errors/](https://voxell.ai/errors/) | [https://voxell.ai/engineering/ingot_poured/](https://voxell.ai/engineering/ingot_poured/)
 - **Open Engineering & Benchmarks Hub:** [https://voxellinc.github.io](https://voxellinc.github.io) | [arXiv Retrieval Benchmark](https://voxell.ai/retrieval/arxiv-papers/)
 - **Companion Vulnerability & VEX CI Gate:** [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Audit Gate](https://vciy.com/vex), [Vesper Sovereign AI](https://vciy.com/vesper), and [Vulnerability Decision Records](https://vciy.com/vdr) ([`VoxellInc/vciy-action`](https://github.com/VoxellInc/vciy-action)).
+- **Frontier Empirical Leaderboards & Receipt Verifier:** [Voxell Contradiction & MCP Leaderboard](https://voxell.ai/leaderboard/) | [VCIY CVE, KEV & OpenVEX Safety Leaderboard](https://vciy.com/leaderboard) | [Client-Side OpenVEX & SHA-256 Verifier](https://vciy.com/verify)
 
 ## Citation & License
 
