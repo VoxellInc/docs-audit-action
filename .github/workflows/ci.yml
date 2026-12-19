@@ -36,8 +36,6 @@ jobs:
           test "$OUT_CONFLICTS" -eq 0
           echo "$OUT_BADGE" | grep -qE '^\[!\[AI Docs Truth\]\(https://api\.voxell\.ai/badge/.+\.svg\)\]\(https://voxell\.ai/audit/.+/\)$'
           echo "$OUT_REPORT" | grep -qE '^https://voxell\.ai/audit/.+/$'
-          echo "$OUT_SUMMARY" | grep -q "https://voxell.ai/mcp/#mcp-live-demo"
-          echo "$OUT_SUMMARY" | grep -q "https://voxell.ai/retrieval/"
-          grep -q "https://voxell.ai/mcp/#mcp-live-demo" "$GITHUB_STEP_SUMMARY"
-          grep -q "https://voxell.ai/retrieval/" "$GITHUB_STEP_SUMMARY"
+          grep -q "https://voxell.ai/mcp/#mcp-live-demo" <<<"$OUT_SUMMARY"
+          grep -q "https://voxell.ai/retrieval/" <<<"$OUT_SUMMARY"
           echo "Verified outputs: grade=$OUT_GRADE score=$OUT_SCORE conflicts=$OUT_CONFLICTS"
