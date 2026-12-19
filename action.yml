@@ -23,6 +23,14 @@ inputs:
     description: "Exit non-zero when cross-page factual or numeric contradictions are detected (true or false)."
     required: false
     default: "false"
+  post-pr-comment:
+    description: "Create or update a sticky pull request comment with the audit report card, live badge, and Space MCP footer (true or false)."
+    required: false
+    default: "false"
+  github-token:
+    description: "GitHub token used when post-pr-comment is true."
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   grade:
@@ -40,6 +48,9 @@ outputs:
   report-url:
     description: "Live Voxell AI Docs Truth report card URL."
     value: ${{ steps.audit.outputs.report-url }}
+  summary-markdown:
+    description: "Full Markdown audit summary for PR comments or custom reporting."
+    value: ${{ steps.audit.outputs.summary-markdown }}
 
 runs:
   using: "composite"
@@ -52,4 +63,6 @@ runs:
         INPUT_MAX_FILES: ${{ inputs.max-files }}
         INPUT_TARGET_DOMAIN: ${{ inputs.target-domain }}
         INPUT_FAIL_ON_CONTRADICTIONS: ${{ inputs.fail-on-contradictions }}
+        INPUT_POST_PR_COMMENT: ${{ inputs.post-pr-comment }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
       run: python3 "${{ github.action_path }}/scripts/run_audit.py"

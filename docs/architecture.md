@@ -9,7 +9,7 @@
 2. **Keyless Cross-Page Contradiction & GEO Scan**:
    Collected files are submitted to `POST https://api.voxell.ai/api/v1/agent/xray`. Voxell measures Vector Quality Score (VQS) passage density (`0` to `100`), Aggarwal Generative Engine Optimization (GEO) citation density (`0` to `100`), Context Firewall token deflation percentage, and cross-document numeric or policy conflicts.
 3. **Live Report Card & SVG Badge Priming**:
-   For public repositories or explicit `target-domain` inputs, the runner queries `GET https://api.voxell.ai/api/v1/public-audit` to mint a cached 7-day report card at `https://voxell.ai/audit/` and a dynamic SVG shield at `https://api.voxell.ai/badge/<target>.svg`.
+   For public repositories or explicit `target-domain` inputs, the runner queries `GET https://api.voxell.ai/api/v1/public-audit` to mint a cached 7-day report card at `https://voxell.ai/audit/<target>/` and a dynamic SVG shield at `https://api.voxell.ai/badge/<target>.svg`.
 
 ## Scoring Reference
 

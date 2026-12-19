@@ -1,7 +1,7 @@
 # Voxell AI Docs Contradiction & GEO Audit Action
 
-[![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/docs-audit-action.svg)](https://voxell.ai/audit/?target=github.com%2Fvoxellinc%2Fdocs-audit-action)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/docs-audit-action.svg)](https://voxell.ai/audit/github.com/voxellinc/docs-audit-action/)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://voxell.ai/mcp/#mcp-live-demo)
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
@@ -17,15 +17,23 @@ on: [push, pull_request]
 jobs:
   audit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: VoxellInc/docs-audit-action@v1
         with:
           docs-path: "."
           fail-on-contradictions: "true"
+          post-pr-comment: "true"
 ```
 
-Every run writes a structured RAG + Aggarwal GEO report card table and a copy-paste SVG badge snippet directly to `$GITHUB_STEP_SUMMARY`.
+Every run writes a structured RAG + Aggarwal GEO report card table, an embeddable live README badge, and a 2-line Space MCP footer directly to `$GITHUB_STEP_SUMMARY` (and optionally to a sticky PR comment when `post-pr-comment: "true"`):
+
+```markdown
+[![AI Docs Truth](https://api.voxell.ai/badge/github.com/owner/repo.svg)](https://voxell.ai/audit/github.com/owner/repo/)
+```
 
 ## Inputs
 
@@ -33,8 +41,10 @@ Every run writes a structured RAG + Aggarwal GEO report card table and a copy-pa
 | :--- | :--- | :--- |
 | `docs-path` | `"."` | Relative path to scan for `.md` and `.mdx` documentation files. |
 | `max-files` | `"12"` | Maximum number of Markdown files (`<= 16 KB` each) to scan per run. |
-| `target-domain` | `""` | Optional domain or `owner/repo` (for example `docs.example.com`) to mint a live report card and SVG badge. |
+| `target-domain` | `""` | Optional domain or `owner/repo` (for example `docs.example.com`) to mint a live report card and SVG badge at `https://voxell.ai/audit/<target>/`. |
 | `fail-on-contradictions` | `"false"` | Exit non-zero in CI when `contradiction-count > 0`. |
+| `post-pr-comment` | `"false"` | Upsert a sticky PR comment with the live badge, report card, and Space MCP footer (`pull-requests: write`). |
+| `github-token` | `${{ github.token }}` | Token used when `post-pr-comment` is `"true"`. |
 
 ## Outputs
 
@@ -43,29 +53,33 @@ Every run writes a structured RAG + Aggarwal GEO report card table and a copy-pa
 | `grade` | Letter grade (`A+`, `A`, `B`, `C`, `D`, or `F`). |
 | `overall-score` | Composite RAG + GEO readiness score (`0` to `100`). |
 | `contradiction-count` | Count of cross-page factual, version, or numeric contradictions detected. |
-| `badge-markdown` | Ready-to-paste Markdown snippet for the live AI Docs Truth SVG badge. |
-| `report-url` | Live report card URL at [https://voxell.ai/audit/](https://voxell.ai/audit/). |
+| `badge-markdown` | Ready-to-paste Markdown snippet: `[![AI Docs Truth](https://api.voxell.ai/badge/<target>.svg)](https://voxell.ai/audit/<target>/)`. |
+| `report-url` | Live report card URL at `https://voxell.ai/audit/<target>/`. |
+| `summary-markdown` | Full Markdown audit report card (with badge and Space MCP footer) for custom PR/Slack workflows. |
 
-## Model Context Protocol (MCP) & Agentic Commerce (`ZeroClick`)
+## Space MCP Loop (Zero-Key HTTP MCP)
 
-Connect **OpenAI Codex CLI**, **Claude Code**, **Cursor**, **Google Antigravity**, or **Windsurf** directly to Voxell Forge's keyless X-Ray and Bake-Off tools over Streamable HTTP MCP:
+Connect **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Google Antigravity**, or **Windsurf** directly to verified documentation Spaces and keyless X-Ray contradiction checks over Streamable HTTP MCP:
 
 ```bash
-codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
-claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp
 ```
 
 ```json
 {
   "mcpServers": {
     "voxell-forge": {
-      "url": "https://api.voxell.ai/mcp/try"
+      "url": "https://api.voxell.ai/mcp"
     }
   }
 }
 ```
 
-Autonomous agents upgrading to hosted persistent corpora can self-provision keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
+- **Interactive Live MCP Demo:** [https://voxell.ai/mcp/#mcp-live-demo](https://voxell.ai/mcp/#mcp-live-demo)
+- **Retrieval Benchmarks & Receipts:** [https://voxell.ai/retrieval/](https://voxell.ai/retrieval/)
+- **Public Docs Truth Auditor:** [https://voxell.ai/audit/](https://voxell.ai/audit/)
+- **Plans for Private Full-Repo Corpora:** `$0` Free, `$10` PAYG Wallet (`2,000` cited answers), `$24/mo` Builder, `$129/mo` Team ([https://voxell.ai/pricing/](https://voxell.ai/pricing/) or autonomous agent provisioning at [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt)).
 
 Or invoke keyless X-Ray directly from any terminal or CI runner:
 
@@ -78,11 +92,9 @@ curl -sS -X POST https://api.voxell.ai/api/v1/agent/xray \
 ## Engineering Hubs & Companion Security Audits
 
 - **AI Documentation Truth Leaderboard:** [https://voxell.ai/audit/](https://voxell.ai/audit/)
+- **Retrieval Benchmarks & Verifiable Receipts:** [https://voxell.ai/retrieval/](https://voxell.ai/retrieval/) | [Live MCP Demo](https://voxell.ai/mcp/#mcp-live-demo)
 - **Voxell Forge Recipes & Atlas Public Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
-- **Contradiction & RAG Optimization Guides:** [https://voxell.ai/optimize/embedding-negation-polarity-version-conflict/](https://voxell.ai/optimize/embedding-negation-polarity-version-conflict/) | [https://voxell.ai/compare/mcp-token-firewall/](https://voxell.ai/compare/mcp-token-firewall/) | [https://voxell.ai/errors/](https://voxell.ai/errors/) | [https://voxell.ai/engineering/ingot_poured/](https://voxell.ai/engineering/ingot_poured/)
-- **Open Engineering & Benchmarks Hub:** [https://voxellinc.github.io](https://voxellinc.github.io) | [arXiv Retrieval Benchmark](https://voxell.ai/retrieval/arxiv-papers/)
-- **Companion Vulnerability & VEX CI Gate:** [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Audit Gate](https://vciy.com/vex), [Vesper Sovereign AI](https://vciy.com/vesper), and [Vulnerability Decision Records](https://vciy.com/vdr) ([`VoxellInc/vciy-action`](https://github.com/VoxellInc/vciy-action)).
-- **Frontier Empirical Leaderboards & Receipt Verifier:** [Voxell Contradiction & MCP Leaderboard](https://voxell.ai/leaderboard/) | [VCIY CVE, KEV & OpenVEX Safety Leaderboard](https://vciy.com/leaderboard) | [Client-Side OpenVEX & SHA-256 Verifier](https://vciy.com/verify)
+- **Companion Vulnerability & VEX MCP / CI Gate:** Connect `https://app.vciy.com/api/v1/mcp` or [`VoxellInc/vciy-action`](https://github.com/VoxellInc/vciy-action) for [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Audit Gate](https://vciy.com/vex), and [Vulnerability Decision Records](https://vciy.com/vdr).
 
 ## Citation & License
 

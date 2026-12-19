@@ -422,9 +422,70 @@ def build_summary_markdown(
             "```markdown",
             badge_markdown,
             "```",
+            "",
+            "---",
+            f"**Connect Verified Docs via Zero-Key HTTP MCP:** Wire Claude Code, Codex, or Cursor to `{API_ORIGIN}/mcp` - try the [Live MCP Demo]({WEB_ORIGIN}/mcp/#mcp-live-demo).",
+            f"**Benchmarks & Receipts:** Inspect retrieval benchmarks, contradiction proofs, and public Spaces at [{WEB_ORIGIN}/retrieval/]({WEB_ORIGIN}/retrieval/) and [{report_url}]({report_url}).",
         ]
     )
     return scrub_dashes("\n".join(lines))
+
+
+def upsert_pr_comment(markdown: str) -> None:
+    token = os.environ.get("INPUT_GITHUB_TOKEN", "").strip() or os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    event_path = os.environ.get("GITHUB_EVENT_PATH", "").strip()
+    api_url = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+    if not (token and repo and event_path and os.path.isfile(event_path)):
+        return
+    try:
+        with open(event_path, "r", encoding="utf-8") as fh:
+            ev = json.load(fh)
+    except Exception:
+        return
+    pr_num = (ev.get("pull_request") or {}).get("number")
+    if not pr_num:
+        return
+
+    marker = "<!-- voxell-docs-audit-comment -->"
+    body_text = f"{marker}\n{scrub_dashes(markdown)}"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "User-Agent": USER_AGENT,
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+    comments_url = f"{api_url}/repos/{repo}/issues/{pr_num}/comments?per_page=100"
+    existing_id = None
+    try:
+        req = urllib.request.Request(comments_url, headers=headers, method="GET")
+        with urllib.request.urlopen(req, timeout=15.0) as resp:
+            items = json.loads(resp.read().decode("utf-8", errors="replace"))
+            if isinstance(items, list):
+                for item in items:
+                    if marker in str(item.get("body", "")):
+                        existing_id = item.get("id")
+                        break
+    except Exception as exc:
+        print(f"::warning::Unable to list PR comments: {scrub_dashes(str(exc))}")
+        return
+
+    target_url = (
+        f"{api_url}/repos/{repo}/issues/comments/{existing_id}"
+        if existing_id
+        else f"{api_url}/repos/{repo}/issues/{pr_num}/comments"
+    )
+    method = "PATCH" if existing_id else "POST"
+    payload = json.dumps({"body": body_text}).encode("utf-8")
+    req_headers = dict(headers)
+    req_headers["Content-Type"] = "application/json"
+    try:
+        req = urllib.request.Request(target_url, data=payload, headers=req_headers, method=method)
+        with urllib.request.urlopen(req, timeout=15.0):
+            pass
+    except Exception as exc:
+        print(f"::warning::Unable to publish PR comment: {scrub_dashes(str(exc))}")
 
 
 def main() -> int:
@@ -509,15 +570,12 @@ def main() -> int:
         has_llms = has_local_llms
         findings = []
 
-    encoded_target_key = urllib.parse.quote(target_key, safe="")
-    report_url = f"{WEB_ORIGIN}/audit/?target={encoded_target_key}"
+    clean_target_key = target_key.strip("/")
+    report_url = f"{WEB_ORIGIN}/audit/{clean_target_key}/"
     badge_svg_url = str(
-        public_data.get("badge_svg_url") or f"{API_ORIGIN}/badge/{target_key}.svg"
+        public_data.get("badge_svg_url") or f"{API_ORIGIN}/badge/{clean_target_key}.svg"
     )
-    badge_markdown = str(
-        public_data.get("badge_markdown")
-        or f"[![AI Docs Truth]({badge_svg_url})]({report_url})"
-    )
+    badge_markdown = f"[![AI Docs Truth]({badge_svg_url})]({report_url})"
 
     write_github_output("grade", grade)
     write_github_output("overall-score", str(overall_score))
@@ -526,7 +584,7 @@ def main() -> int:
     write_github_output("report-url", report_url)
 
     summary_md = build_summary_markdown(
-        target_label=target_key,
+        target_label=clean_target_key,
         grade=grade,
         overall_score=overall_score,
         rag_score=rag_score,
@@ -539,7 +597,10 @@ def main() -> int:
         report_url=report_url,
         findings=findings,
     )
+    write_github_output("summary-markdown", summary_md)
     write_step_summary(summary_md)
+    if parse_bool(os.environ.get("INPUT_POST_PR_COMMENT", "false")):
+        upsert_pr_comment(summary_md)
     print(summary_md)
 
     if fail_on_contradictions and contradiction_count > 0:

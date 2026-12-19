@@ -28,11 +28,16 @@ jobs:
           OUT_CONFLICTS: ${{ steps.audit.outputs.contradiction-count }}
           OUT_BADGE: ${{ steps.audit.outputs.badge-markdown }}
           OUT_REPORT: ${{ steps.audit.outputs.report-url }}
+          OUT_SUMMARY: ${{ steps.audit.outputs.summary-markdown }}
         run: |
           set -euo pipefail
           test -n "$OUT_GRADE"
           test "$OUT_SCORE" -ge 1
           test "$OUT_CONFLICTS" -eq 0
-          echo "$OUT_BADGE" | grep -q "https://api.voxell.ai/badge/"
-          echo "$OUT_REPORT" | grep -q "https://voxell.ai/audit/"
+          echo "$OUT_BADGE" | grep -qE '^\[!\[AI Docs Truth\]\(https://api\.voxell\.ai/badge/.+\.svg\)\]\(https://voxell\.ai/audit/.+/\)$'
+          echo "$OUT_REPORT" | grep -qE '^https://voxell\.ai/audit/.+/$'
+          echo "$OUT_SUMMARY" | grep -q "https://voxell.ai/mcp/#mcp-live-demo"
+          echo "$OUT_SUMMARY" | grep -q "https://voxell.ai/retrieval/"
+          grep -q "https://voxell.ai/mcp/#mcp-live-demo" "$GITHUB_STEP_SUMMARY"
+          grep -q "https://voxell.ai/retrieval/" "$GITHUB_STEP_SUMMARY"
           echo "Verified outputs: grade=$OUT_GRADE score=$OUT_SCORE conflicts=$OUT_CONFLICTS"
